@@ -12,15 +12,15 @@
     <style>
         /* ================= ПРЕМИАЛЬНАЯ ТЕМНАЯ БАЗА ================= */
         :root {
-            --bg: #121213;         /* Глубокий графитовый фон */
-            --surface: #1A1A1C;    /* Карточки */
+            --bg: #121213;
+            --surface: #1A1A1C;
             --surface-hover: #202023;
-            --text: #F2F0EB;       /* Мягкий кремовый (не белый) */
-            --muted: #8E8C86;      /* Теплый серый */
-            --accent: #C5856F;     /* Более яркий терракотовый для темной темы */
-            --accent-light: #2A211E; /* Темный фон для бейджей */
-            --dark-green: #16211C; /* Очень глубокий зеленый */
-            --border: #2E2D2C;     /* Тонкие границы */
+            --text: #F2F0EB;
+            --muted: #8E8C86;
+            --accent: #C5856F;
+            --accent-light: #2A211E;
+            --dark-green: #16211C;
+            --border: #2E2D2C;
             
             --font-serif: 'Playfair Display', serif;
             --font-sans: 'Inter', sans-serif;
@@ -40,7 +40,6 @@
 
         .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
 
-        /* Индикатор прогресса */
         #progress-bar {
             position: fixed; top: 0; left: 0; height: 3px; width: 0%;
             background: var(--accent); z-index: 1000; transition: width 0.1s ease;
@@ -60,7 +59,7 @@
         .logo { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; text-decoration: none; color: var(--text); letter-spacing: -0.5px; }
         .logo span { color: var(--accent); }
         
-        .nav-links { display: flex; gap: 40px; align-items: center; }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
         .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
         .nav-links a:hover { color: var(--text); }
 
@@ -70,7 +69,6 @@
         .section-title { font-family: var(--font-serif); font-size: clamp(2.5rem, 4vw, 3.8rem); font-weight: 500; line-height: 1.1; margin-bottom: 24px; letter-spacing: -1px; }
         .section-desc { font-size: 1.15rem; color: var(--muted); max-width: 700px; margin-bottom: 64px; font-weight: 300; }
 
-        /* Каскадная анимация */
         .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
         .reveal.active { opacity: 1; transform: translateY(0); }
 
@@ -89,7 +87,7 @@
         }
         .btn-primary:hover { background: var(--accent); color: var(--bg); transform: translateY(-2px); }
 
-        /* ================= 02 & 03. АУДИТОРИЯ ================= */
+        /* ================= 02. АУДИТОРИЯ ================= */
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
         .text-block p { font-size: 1.1rem; color: var(--muted); margin-bottom: 24px; font-weight: 300; }
         
@@ -99,7 +97,107 @@
         .aud-item h4 { font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 12px; font-weight: 500; }
         .aud-item p { font-size: 0.95rem; color: var(--muted); }
 
-        /* ================= 04 & 06. ЭФФЕКТЫ ================= */
+        /* ================= 03. КОЛЛАБОРАЦИЯ ================= */
+        .collab-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 64px;
+            align-items: center;
+            margin-top: 24px;
+        }
+        .collab-illustration {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 1 / 1;
+            position: relative;
+            overflow: hidden;
+        }
+        .collab-illustration::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 40%, rgba(197, 133, 111, 0.08), transparent 65%);
+            pointer-events: none;
+        }
+        .designer-svg { width: 100%; height: auto; max-width: 340px; position: relative; z-index: 1; }
+        
+        .collab-text h3 {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+        .collab-role {
+            padding: 20px 24px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 14px;
+            transition: all 0.3s;
+        }
+        .collab-role:hover { border-color: var(--accent); background: var(--surface-hover); }
+        .collab-role h4 {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .collab-role p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+            line-height: 1.55;
+        }
+        .collab-role strong { color: var(--text); font-weight: 500; }
+        .collab-role:last-child { margin-bottom: 0; }
+
+        /* ================= 04. СПОСОБ СОЗДАНИЯ ================= */
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 24px;
+        }
+        .method-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 36px 28px;
+            transition: all 0.3s;
+        }
+        .method-card:hover {
+            background: var(--surface-hover);
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+        .method-icon {
+            width: 44px;
+            height: 44px;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        .method-icon svg { width: 100%; height: 100%; }
+        .method-card h4 {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .method-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* ================= 05. ЭФФЕКТЫ ================= */
         .effects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
         .effect-card { background: var(--surface); border: 1px solid var(--border); padding: 40px 32px; border-radius: 12px; transition: all 0.3s; }
         .effect-card:hover { transform: translateY(-4px); background: var(--surface-hover); border-color: var(--accent); }
@@ -130,7 +228,6 @@
         .story-text h4 { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 16px; font-weight: 500; }
         .story-text p { color: var(--text); font-family: var(--font-serif); font-size: 1.3rem; font-style: italic; line-height: 1.5; }
 
-        /* Научная база */
         .research-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 48px; }
         .research-card {
             background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
@@ -145,6 +242,73 @@
         .research-card p { font-size: 0.95rem; color: var(--muted); flex-grow: 1; margin-bottom: 24px; font-weight: 300; }
         .research-link-text { color: var(--accent); font-weight: 500; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; }
 
+        /* ================= 06. АНАЛОГИ И РЕФЕРЕНСЫ ================= */
+        .analogs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 24px;
+        }
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 24px;
+        }
+        .analog-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .analog-card:hover {
+            background: var(--surface-hover);
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+        .analog-preview {
+            height: 170px;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .analog-preview svg { width: 100%; height: 100%; }
+        .analog-info { padding: 24px; flex-grow: 1; display: flex; flex-direction: column; }
+        .analog-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .analog-badge {
+            font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+            background: var(--accent-light); color: var(--accent);
+            padding: 4px 10px; border-radius: 4px; letter-spacing: 0.5px;
+        }
+        .analog-domain { color: var(--muted); font-size: 0.8rem; font-weight: 400; }
+        .analog-info h4 { font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 10px; font-weight: 500; }
+        .analog-info > p { color: var(--muted); font-size: 0.9rem; font-weight: 300; margin-bottom: 14px; }
+        .analog-observation {
+            color: var(--text); font-size: 0.88rem;
+            padding-top: 14px; border-top: 1px solid var(--border);
+            margin-top: auto; line-height: 1.5;
+        }
+        .analog-observation strong { color: var(--accent); font-weight: 500; }
+
+        .subsection-label {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            margin-top: 64px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .subsection-label:first-of-type { margin-top: 0; }
+
         /* ================= 07. ВЫВОДЫ ================= */
         .conclusion-box { background: var(--dark-green); color: var(--text); border-radius: 16px; padding: 64px; border: 1px solid #24352E; }
         .conclusion-box h2 { color: var(--text); font-family: var(--font-serif); font-size: 2.5rem; margin-bottom: 40px; font-weight: 500; }
@@ -154,12 +318,11 @@
         .point-text { font-size: 1.1rem; color: #9CA8A2; font-weight: 300; }
         .point-text strong { color: var(--text); display: block; margin-bottom: 8px; font-weight: 500; font-size: 1.2rem; }
 
-        /* ================= 08. CTA С МОКАПОМ ================= */
+        /* ================= 08. CTA ================= */
         .cta-section { text-align: center; padding: 120px 0; border-bottom: none; }
         .cta-section h2 { font-family: var(--font-serif); font-size: clamp(2.5rem, 4vw, 3.5rem); margin-bottom: 24px; font-weight: 500; letter-spacing: -1px; }
         .cta-section p { color: var(--muted); font-size: 1.15rem; margin-bottom: 48px; max-width: 600px; margin-left: auto; margin-right: auto; font-weight: 300; }
 
-        /* Темный мокап браузера */
         .browser-mockup {
             max-width: 800px; margin: 0 auto 48px; background: var(--surface); border-radius: 12px; 
             box-shadow: 0 30px 60px rgba(0,0,0,0.5); border: 1px solid var(--border); overflow: hidden;
@@ -193,12 +356,16 @@
         /* ================= АДАПТИВ ================= */
         @media (max-width: 900px) {
             .container { padding: 0 24px; }
-            .grid-2, .effects-grid, .story-card, .research-grid, .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .grid-2, .effects-grid, .story-card, .research-grid, .footer-grid,
+            .collab-grid, .method-grid, .analogs-grid, .references-grid { grid-template-columns: 1fr; gap: 40px; }
             .story-card { padding: 32px 24px; text-align: center; }
             .nav-links { display: none; }
             .conclusion-box { padding: 40px 24px; }
             .hero { padding: 80px 0 60px; }
             .story-text p { font-size: 1.1rem; }
+            .collab-grid { gap: 40px; }
+            .collab-illustration { max-width: 320px; margin: 0 auto; }
+            .subsection-label { margin-top: 48px; }
         }
     </style>
 </head>
@@ -211,17 +378,19 @@
             <a href="#" class="logo">Дневник<span>.</span>роста</a>
             <div class="nav-links">
                 <a href="#why">Актуальность</a>
-                <a href="#effects">Эффекты</a>
+                <a href="#method">Создание</a>
                 <a href="#stories">Примеры</a>
+                <a href="#collaboration">Коллаборация</a>
+                <a href="#analogs">Референсы</a>
                 <a href="#conclusions">Выводы</a>
             </div>
         </div>
     </header>
 
-    <!-- 01. ТЕМА И ИССЛЕДОВАТЕЛЬСКИЙ ВОПРОС -->
+    <!-- 01. ТЕМА, ПРОБЛЕМА И АУДИТОРИЯ -->
     <section class="hero container reveal">
         <div class="hero-grid">
-            <span class="section-num">01. Лендинг-исследование</span>
+            <span class="section-num">01. Тема, проблема и аудитория</span>
             <h1>Как платформа для фиксации провалов помогает трансформировать <em>неудачу</em> в опыт?</h1>
             <p>Одностраничный сайт-исследование проекта «Дневник роста». Мы собрали материалы, изучили проблему изоляции и последовательно пришли к выводу: честность с собой — это навык, который можно развить.</p>
             <div>
@@ -230,17 +399,17 @@
         </div>
     </section>
 
-    <!-- 02 & 03. ПОЧЕМУ ВАЖНО И ДЛЯ КОГО -->
+    <!-- 02. АКТУАЛЬНОСТЬ И ИССЛЕДОВАНИЕ -->
     <section id="why" class="container reveal">
         <div class="grid-2">
             <div class="text-block">
-                <span class="section-num">02. Почему тема важна</span>
+                <span class="section-num">02. Актуальность и исследование</span>
                 <h2 class="section-title">Культура успеха создает изоляцию</h2>
                 <p>Социальные сети приучили нас демонстрировать только идеальные результаты. В результате любой провал воспринимается как стигма, а не как естественная часть процесса обучения.</p>
                 <p>Исследования в области психологии показывают, что вербализация негативного опыта снижает внутреннее напряжение. Наш проект решает проблему отсутствия безопасного пространства для таких высказываний.</p>
             </div>
             <div>
-                <span class="section-num">03. Для кого актуальна проблема</span>
+                <span class="section-num">01. Аудитория лендинга</span>
                 <div class="aud-list">
                     <div class="aud-item">
                         <h4>Перфекционистам</h4>
@@ -259,9 +428,53 @@
         </div>
     </section>
 
-    <!-- 04 & 06. ФАКТЫ И ВИЗУАЛИЗАЦИЯ -->
+    <!-- 04. СПОСОБ СОЗДАНИЯ САЙТА -->
+    <section id="method" class="container reveal">
+        <span class="section-num">04. Способ создания сайта</span>
+        <h2 class="section-title">Как сделан лендинг</h2>
+        <p class="section-desc">Мы сознательно отказались от конструкторов: для исследования важен полный контроль над типографикой, анимацией и офлайн-доступностью.</p>
+
+        <div class="method-grid">
+            <div class="method-card">
+                <div class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                        <line x1="14" y1="4" x2="10" y2="20"></line>
+                    </svg>
+                </div>
+                <h4>Ручной код</h4>
+                <p>Один самодостаточный HTML-файл с CSS и JavaScript. Никаких внешних зависимостей — стили, иконки и иллюстрации встроены в страницу.</p>
+            </div>
+            <div class="method-card">
+                <div class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                        <path d="M2 12h20"></path>
+                    </svg>
+                </div>
+                <h4>Офлайн-доступность</h4>
+                <p>Все SVG-иллюстрации — векторные и встроены в разметку. Страница корректно отображается даже при отключённом интернете (кроме веб-шрифтов, которые подгружаются из Google Fonts).</p>
+            </div>
+            <div class="method-card">
+                <div class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v20"></path>
+                        <path d="M2 12h20"></path>
+                        <path d="M4.93 4.93l14.14 14.14"></path>
+                        <path d="M19.07 4.93L4.93 19.07"></path>
+                    </svg>
+                </div>
+                <h4>Обоснование выбора</h4>
+                <p>Изначально планировали Tilda, но для исследования нужен был контроль над каждой строкой текста, кастомной анимацией появления и интерактивным прогресс-баром. Поэтому перешли на ручной код.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05. СТРУКТУРА ЛЕНДИНГА-ИССЛЕДОВАНИЯ -->
     <section id="effects" class="container reveal">
-        <span class="section-num">04 & 06. Факты, наблюдения и визуализация</span>
+        <span class="section-num">05. Структура лендинга-исследования</span>
         <h2 class="section-title">Три эффекта честности</h2>
         <p class="section-desc">Наш продукт базируется на трех психологических эффектах, которые подтверждаются исследованиями. Мы визуализировали их в интерфейсе.</p>
         
@@ -287,9 +500,9 @@
         </div>
     </section>
 
-    <!-- 05. ПРИМЕРЫ, ИСТОРИИ И ИССЛЕДОВАНИЯ -->
+    <!-- 05 (продолжение). ПРИМЕРЫ, ИСТОРИИ И ИССЛЕДОВАНИЯ -->
     <section id="stories" class="container reveal">
-        <span class="section-num">05. Примеры или истории</span>
+        <span class="section-num">05. Материалы и наблюдения</span>
         <h2 class="section-title">Визуализация пользовательского опыта</h2>
         <p class="section-desc">Как выглядят реальные записи. Мы нарисовали абстрактные иллюстрации, отражающие эмоциональный путь пользователя.</p>
 
@@ -383,6 +596,281 @@
         </div>
     </section>
 
+    <!--  КОЛЛАБОРАЦИЯ -->
+    <section id="collaboration" class="container reveal">
+        <span class="section-num"> Коллаборация и роли</span>
+        <h2 class="section-title">Работа в тандеме</h2>
+        <p class="section-desc">Проект создан совместными усилиями двух специалистов. Ниже — распределение ролей и конкретный вклад каждого.</p>
+
+        <div class="collab-grid">
+            <!-- SVG-образ графического дизайнера (офлайн) -->
+            <div class="collab-illustration">
+                <svg viewBox="0 0 300 300" class="designer-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Иллюстрация: графический дизайнер за работой с планшетом и стилусом">
+                    <!-- Фоновые окружности -->
+                    <circle cx="150" cy="150" r="140" fill="none" stroke="#2E2D2C" stroke-width="1"/>
+                    <circle cx="150" cy="150" r="125" fill="none" stroke="#2E2D2C" stroke-width="0.5" stroke-dasharray="3 5"/>
+                    
+                    <!-- Плавающие элементы дизайна: Pen Tool -->
+                    <g transform="translate(45, 60)" opacity="0.55">
+                        <path d="M0,0 L10,20 L5,20 L5,26 L-5,26 L-5,20 L-10,20 Z" fill="none" stroke="#C5856F" stroke-width="1.2" stroke-linejoin="round"/>
+                        <circle cx="0" cy="28" r="1.5" fill="#C5856F"/>
+                    </g>
+                    <!-- Цветовые свотчи -->
+                    <g transform="translate(232, 58)" opacity="0.65">
+                        <rect x="0" y="0" width="10" height="10" fill="#C5856F"/>
+                        <rect x="0" y="12" width="10" height="10" fill="none" stroke="#C5856F" stroke-width="1"/>
+                        <rect x="0" y="24" width="10" height="10" fill="none" stroke="#C5856F" stroke-width="1"/>
+                    </g>
+                    <!-- Кривая Безье -->
+                    <g transform="translate(50, 240)" opacity="0.45">
+                        <path d="M0,20 Q20,-10 40,20" fill="none" stroke="#C5856F" stroke-width="1"/>
+                        <circle cx="0" cy="20" r="3" fill="#C5856F"/>
+                        <circle cx="40" cy="20" r="3" fill="#C5856F"/>
+                    </g>
+                    <!-- Перекрестие / alignment -->
+                    <g transform="translate(235, 235)" opacity="0.45">
+                        <line x1="0" y1="6" x2="12" y2="6" stroke="#C5856F" stroke-width="1"/>
+                        <line x1="6" y1="0" x2="6" y2="12" stroke="#C5856F" stroke-width="1"/>
+                    </g>
+                    
+                    <!-- Голова -->
+                    <circle cx="130" cy="110" r="28" fill="none" stroke="#F2F0EB" stroke-width="1.5"/>
+                    <!-- Волосы -->
+                    <path d="M102,110 Q102,78 130,78 Q158,78 158,105" fill="none" stroke="#F2F0EB" stroke-width="1.5" stroke-linecap="round"/>
+                    <!-- Глаза -->
+                    <circle cx="120" cy="108" r="2" fill="#F2F0EB"/>
+                    <circle cx="140" cy="108" r="2" fill="#F2F0EB"/>
+                    <!-- Очки дизайнера -->
+                    <circle cx="120" cy="108" r="7" fill="none" stroke="#C5856F" stroke-width="1" opacity="0.75"/>
+                    <circle cx="140" cy="108" r="7" fill="none" stroke="#C5856F" stroke-width="1" opacity="0.75"/>
+                    <line x1="127" y1="108" x2="133" y2="108" stroke="#C5856F" stroke-width="1" opacity="0.75"/>
+                    
+                    <!-- Корпус -->
+                    <path d="M85,220 Q85,155 130,150 Q175,155 175,220" fill="none" stroke="#F2F0EB" stroke-width="1.5" stroke-linecap="round"/>
+                    
+                    <!-- Руки -->
+                    <path d="M100,175 Q85,190 95,212" fill="none" stroke="#F2F0EB" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M165,175 Q185,185 195,200" fill="none" stroke="#F2F0EB" stroke-width="1.5" stroke-linecap="round"/>
+                    
+                    <!-- Планшет на столе -->
+                    <rect x="62" y="220" width="78" height="48" rx="4" fill="#1A1A1C" stroke="#2E2D2C" stroke-width="1.5"/>
+                    <rect x="70" y="226" width="20" height="18" rx="2" fill="none" stroke="#C5856F" stroke-width="1" opacity="0.65"/>
+                    <line x1="96" y1="231" x2="132" y2="231" stroke="#C5856F" stroke-width="1" opacity="0.55"/>
+                    <line x1="96" y1="237" x2="126" y2="237" stroke="#C5856F" stroke-width="1" opacity="0.55"/>
+                    <line x1="96" y1="243" x2="120" y2="243" stroke="#C5856F" stroke-width="1" opacity="0.55"/>
+                    <line x1="70" y1="253" x2="132" y2="253" stroke="#C5856F" stroke-width="1" opacity="0.3"/>
+                    <line x1="70" y1="259" x2="110" y2="259" stroke="#C5856F" stroke-width="1" opacity="0.3"/>
+                    
+                    <!-- Стилус -->
+                    <line x1="188" y1="196" x2="155" y2="224" stroke="#C5856F" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="188" cy="196" r="2.2" fill="#C5856F"/>
+                    
+                    <!-- Стол -->
+                    <line x1="40" y1="272" x2="260" y2="272" stroke="#2E2D2C" stroke-width="1"/>
+                </svg>
+            </div>
+
+            <div class="collab-text">
+                <h3>Исследование + дизайн = цельный продукт</h3>
+
+                <div class="collab-role">
+                    <h4>Палаткин Алексей — веб-разработчик</h4>
+                    <p><strong>Специальность:</strong> Веб-разработка <br>
+                    <strong>Роль:</strong> сбор и анализ научных источников, формулировка исследовательского вопроса, структура лендинга, вёрстка (HTML/CSS/JS), анимация появления блоков.</p>
+                </div>
+
+                <div class="collab-role">
+                    <h4>Тарасова Евдокия - графический дизайнер</h4>
+                    <p><strong>Специальность:</strong> Графический дизайн <br>
+                    <p><strong>Роль:</strong> визуальная концепция, цветовая палитра, разработка иллюстраций в едином линейном стиле.</p>
+                </div>
+
+                <div class="collab-role">
+                    <h4>Конкретный вклад дизайнера</h4>
+                    <p>Разработал <strong>цветовую систему</strong> (графит #121213, терракота #C5856F, кремовый #F2F0EB), <strong>иерархию заголовков</strong>, <strong>SVG-иллюстрации</strong> для карточек историй и образ дизайнера за работой в блоке коллаборации.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06. АНАЛОГИ И ВИЗУАЛЬНЫЕ РЕФЕРЕНСЫ -->
+    <section id="analogs" class="container reveal">
+        <span class="section-num">06. Аналоги и визуальные референсы</span>
+        <h2 class="section-title">Что мы изучили</h2>
+        <p class="section-desc">Мы проанализировали два прямых аналога и три визуальных референса. Ниже — что именно взяли и чего сознательно избежали.</p>
+
+        <span class="subsection-label">Прямые аналоги</span>
+
+        <div class="analogs-grid">
+            <a href="https://dayoneapp.com/" target="_blank" rel="noopener" class="analog-card">
+                <div class="analog-preview">
+                    <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" aria-label="Макет интерфейса Day One">
+                        <rect width="400" height="200" fill="#f5f2ed"/>
+                        <rect width="400" height="24" fill="#e8e3da"/>
+                        <circle cx="14" cy="12" r="4" fill="#e55c54"/>
+                        <circle cx="28" cy="12" r="4" fill="#e5b04a"/>
+                        <circle cx="42" cy="12" r="4" fill="#53c254"/>
+                        <rect x="24" y="46" width="140" height="10" rx="2" fill="#2a2a2a"/>
+                        <rect x="24" y="64" width="90" height="5" rx="1" fill="#999"/>
+                        <rect x="24" y="84" width="170" height="44" rx="6" fill="#ffffff" stroke="#ddd"/>
+                        <rect x="34" y="94" width="70" height="4" rx="1" fill="#333"/>
+                        <rect x="34" y="104" width="140" height="3" rx="1" fill="#999"/>
+                        <rect x="34" y="112" width="110" height="3" rx="1" fill="#999"/>
+                        <rect x="24" y="136" width="170" height="44" rx="6" fill="#ffffff" stroke="#ddd"/>
+                        <rect x="34" y="146" width="60" height="4" rx="1" fill="#333"/>
+                        <rect x="34" y="156" width="130" height="3" rx="1" fill="#999"/>
+                        <rect x="210" y="84" width="166" height="96" rx="8" fill="#ffffff" stroke="#ddd"/>
+                        <rect x="222" y="96" width="142" height="52" rx="4" fill="#f5f2ed"/>
+                        <circle cx="292" cy="122" r="12" fill="none" stroke="#c5856f" stroke-width="2"/>
+                        <rect x="222" y="158" width="90" height="4" rx="1" fill="#333"/>
+                        <rect x="222" y="168" width="120" height="3" rx="1" fill="#999"/>
+                    </svg>
+                </div>
+                <div class="analog-info">
+                    <div class="analog-meta">
+                        <span class="analog-badge">Аналог · Дневник</span>
+                        <span class="analog-domain">dayoneapp.com</span>
+                    </div>
+                    <h4>Day One</h4>
+                    <p>Приложение-дневник с акцентом на таймлайн записей и мягкую пастельную типографику.</p>
+                    <div class="analog-observation">
+                        <strong>Взяли:</strong> карточную структуру записей в блоке историй. <strong>Не взяли:</strong> «радужные» градиенты — они конфликтуют с трагическим тоном материала.
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://reflectly.app/" target="_blank" rel="noopener" class="analog-card">
+                <div class="analog-preview">
+                    <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" aria-label="Макет интерфейса Reflectly">
+                        <defs>
+                            <linearGradient id="reflGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#6a5acd"/>
+                                <stop offset="100%" stop-color="#c5856f"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="200" fill="url(#reflGrad)" opacity="0.15"/>
+                        <rect width="400" height="200" fill="#faf8f4"/>
+                        <rect width="400" height="24" fill="#eee7dd"/>
+                        <circle cx="14" cy="12" r="4" fill="#e55c54"/>
+                        <circle cx="28" cy="12" r="4" fill="#e5b04a"/>
+                        <circle cx="42" cy="12" r="4" fill="#53c254"/>
+                        <circle cx="200" cy="110" r="60" fill="none" stroke="#6a5acd" stroke-width="1" opacity="0.4"/>
+                        <circle cx="200" cy="110" r="40" fill="none" stroke="#c5856f" stroke-width="1" opacity="0.5"/>
+                        <circle cx="200" cy="110" r="20" fill="#6a5acd" opacity="0.25"/>
+                        <circle cx="200" cy="110" r="8" fill="#6a5acd" opacity="0.6"/>
+                        <rect x="100" y="48" width="80" height="8" rx="2" fill="#2a2a2a"/>
+                        <rect x="100" y="62" width="55" height="4" rx="1" fill="#999"/>
+                        <rect x="240" y="150" width="70" height="8" rx="2" fill="#2a2a2a"/>
+                        <rect x="240" y="164" width="48" height="4" rx="1" fill="#999"/>
+                    </svg>
+                </div>
+                <div class="analog-info">
+                    <div class="analog-meta">
+                        <span class="analog-badge">Аналог · AI-дневник</span>
+                        <span class="analog-domain">reflectly.app</span>
+                    </div>
+                    <h4>Reflectly</h4>
+                    <p>AI-дневник с геймификацией, мягкими градиентами и дружелюбным тоном.</p>
+                    <div class="analog-observation">
+                        <strong>Взяли:</strong> акцент на эмоциональный путь пользователя (блок историй). <strong>Не взяли:</strong> геймификацию и «весёлые» цвета — тема провала требует сдержанности и тишины.
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <span class="subsection-label">Визуальные референсы</span>
+
+        <div class="references-grid">
+            <a href="https://linear.app/" target="_blank" rel="noopener" class="analog-card">
+                <div class="analog-preview" style="height:130px;">
+                    <svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg" aria-label="Референс Linear">
+                        <rect width="300" height="130" fill="#101011"/>
+                        <rect x="20" y="20" width="80" height="6" rx="2" fill="#f2f0eb"/>
+                        <rect x="20" y="34" width="120" height="3" rx="1" fill="#555"/>
+                        <rect x="20" y="50" width="260" height="26" rx="6" fill="#1a1a1c" stroke="#2e2d2c"/>
+                        <circle cx="36" cy="63" r="4" fill="#c5856f"/>
+                        <rect x="48" y="60" width="60" height="4" rx="1" fill="#8e8c86"/>
+                        <rect x="20" y="86" width="125" height="26" rx="6" fill="#1a1a1c" stroke="#2e2d2c"/>
+                        <rect x="34" y="96" width="50" height="4" rx="1" fill="#8e8c86"/>
+                        <rect x="155" y="86" width="125" height="26" rx="6" fill="#1a1a1c" stroke="#2e2d2c"/>
+                        <rect x="169" y="96" width="50" height="4" rx="1" fill="#8e8c86"/>
+                    </svg>
+                </div>
+                <div class="analog-info">
+                    <div class="analog-meta">
+                        <span class="analog-badge">Референс · UI</span>
+                        <span class="analog-domain">linear.app</span>
+                    </div>
+                    <h4>Linear</h4>
+                    <p>Тёмный интерфейс с точной типографикой, тонкими бордерами и акцентным цветом.</p>
+                    <div class="analog-observation">
+                        <strong>Применили:</strong> палитру #121213 + #2E2D2C, терракотовый акцент #C5856F, тонкие границы карточек.
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://press.stripe.com/" target="_blank" rel="noopener" class="analog-card">
+                <div class="analog-preview" style="height:130px;">
+                    <svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg" aria-label="Референс Stripe Press">
+                        <rect width="300" height="130" fill="#f5f0e6"/>
+                        <rect x="20" y="22" width="160" height="12" rx="2" fill="#1a1a1a"/>
+                        <rect x="20" y="42" width="200" height="4" rx="1" fill="#7a7366"/>
+                        <rect x="20" y="52" width="180" height="4" rx="1" fill="#7a7366"/>
+                        <rect x="20" y="72" width="100" height="3" rx="1" fill="#1a1a1a"/>
+                        <rect x="20" y="84" width="200" height="3" rx="1" fill="#7a7366"/>
+                        <rect x="20" y="92" width="210" height="3" rx="1" fill="#7a7366"/>
+                        <rect x="20" y="100" width="150" height="3" rx="1" fill="#7a7366"/>
+                        <rect x="230" y="22" width="50" height="50" rx="2" fill="#1a1a1a"/>
+                        <rect x="240" y="32" width="30" height="30" rx="1" fill="none" stroke="#c5856f" stroke-width="1"/>
+                    </svg>
+                </div>
+                <div class="analog-info">
+                    <div class="analog-meta">
+                        <span class="analog-badge">Референс · Типографика</span>
+                        <span class="analog-domain">press.stripe.com</span>
+                    </div>
+                    <h4>Stripe Press</h4>
+                    <p>Журнальная типографика: засечный заголовок, широкие поля, печатная иерархия.</p>
+                    <div class="analog-observation">
+                        <strong>Применили:</strong> Playfair Display для заголовков, крупный line-height в цитатах, большие отступы между секциями.
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://arc.net/" target="_blank" rel="noopener" class="analog-card">
+                <div class="analog-preview" style="height:130px;">
+                    <svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg" aria-label="Референс Arc Browser">
+                        <rect width="300" height="130" fill="#1c1a1f"/>
+                        <rect x="0" y="0" width="80" height="130" fill="#232028"/>
+                        <circle cx="16" cy="16" r="5" fill="#c5856f"/>
+                        <rect x="10" y="34" width="55" height="4" rx="1" fill="#8e8c86"/>
+                        <rect x="10" y="46" width="40" height="4" rx="1" fill="#555"/>
+                        <rect x="10" y="58" width="48" height="4" rx="1" fill="#555"/>
+                        <rect x="10" y="70" width="35" height="4" rx="1" fill="#555"/>
+                        <rect x="95" y="20" width="120" height="10" rx="2" fill="#f2f0eb"/>
+                        <rect x="95" y="38" width="180" height="4" rx="1" fill="#8e8c86"/>
+                        <rect x="95" y="46" width="150" height="4" rx="1" fill="#8e8c86"/>
+                        <rect x="95" y="66" width="190" height="44" rx="6" fill="#26222a" stroke="#332c33"/>
+                        <circle cx="115" cy="88" r="6" fill="#c5856f"/>
+                        <rect x="130" y="84" width="60" height="4" rx="1" fill="#c5856f"/>
+                        <rect x="130" y="92" width="100" height="3" rx="1" fill="#8e8c86"/>
+                    </svg>
+                </div>
+                <div class="analog-info">
+                    <div class="analog-meta">
+                        <span class="analog-badge">Референс · Палитра</span>
+                        <span class="analog-domain">arc.net</span>
+                    </div>
+                    <h4>Arc Browser</h4>
+                    <p>Тёплый тёмный интерфейс с ненавязчивым контрастом и мягким акцентом.</p>
+                    <div class="analog-observation">
+                        <strong>Применили:</strong> кремовый текст #F2F0EB вместо чистого белого, приглушённый серый #8E8C86, «тёплую» темноту вместо синей.
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
     <!-- 07. ГЛАВНЫЕ ВЫВОДЫ -->
     <section id="conclusions" class="container reveal">
         <div class="conclusion-box">
@@ -415,9 +903,9 @@
         </div>
     </section>
 
-    <!-- 08. ГИПОТЕЗА / СЛЕДУЮЩИЙ ШАГ -->
+    <!-- 08. ГОТОВЫЙ ЛЕНДИНГ / CTA -->
     <section class="cta-section container reveal">
-        <span class="section-num">08. Гипотеза и следующий шаг</span>
+        <span class="section-num">08. Готовый лендинг</span>
         <h2>Готовы протестировать гипотезу?</h2>
         <p>Мы предполагаем, что регулярное ведение дневника провалов повышает эмоциональную устойчивость. Проверьте это на себе прямо сейчас.</p>
         
@@ -461,7 +949,7 @@
             
             <div class="footer-bottom">
                 <span>© 2026 Проект «Дневник роста»</span>
-                <span>Исследование и дизайн: Палаткин Алексей</span>
+                <span>Исследование и дизайн: Палаткин Алексей · графический дизайнер Тарасова Евдокия</span>
             </div>
         </div>
     </footer>
